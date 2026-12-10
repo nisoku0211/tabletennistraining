@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e63946">
 <title>卓球練習記録</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="卓球練習記録">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif;color:#24272c;background:#f7f8fa}*{box-sizing:border-box}body{margin:0;padding-bottom:24px}header{background:#e63946;color:#fff;padding:20px 16px;text-align:center}h1{font-size:23px;margin:0}main{max-width:660px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:white;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 12px #0000000a}.stat{text-align:center}.num{font-size:34px;font-weight:800;color:#e63946}.label{font-size:13px;color:#68717b}h2{font-size:18px;margin:0 0 14px}label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}input,textarea{font:inherit;width:100%;border:1px solid #ccd2d9;border-radius:10px;padding:12px;background:#fff;color:#24272c}textarea{resize:vertical;min-height:100px}button{font:inherit;border:none;border-radius:10px;cursor:pointer;padding:12px 16px}.primary{width:100%;background:#e63946;color:#fff;font-weight:700;margin-top:14px}.secondary{background:#edf0f4;color:#333}.record{border-top:1px solid #eaedf0;padding:16px 0}.record:first-of-type{border-top:0}.record-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.record-date{font-weight:700}.record-meta{font-size:13px;color:#68717b}.record-notes{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0}.delete{color:#b42334;background:#fff0f2;font-size:13px;padding:8px 12px}.muted{color:#68717b;font-size:14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.notice{font-size:12px;color:#68717b;line-height:1.6;margin-top:10px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffb3ba;outline-offset:2px}
 </style>
@@ -70,5 +78,12 @@ byId('importFile').addEventListener('change',async e=>{
  catch(err){alert('読み込めませんでした：'+err.message);}finally{e.target.value='';}
 });
 render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('オフライン設定失敗:', err));
+  });
+}
 </script>
 </body></html>
